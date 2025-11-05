@@ -1,0 +1,1 @@
+package com.ochamo.identityService.api.client;

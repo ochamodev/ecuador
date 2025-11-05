@@ -1,0 +1,44 @@
+server:
+  port: 8080
+
+spring:
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5433/identityservicedb}
+    username: ${SPRING_DATASOURCE_USERNAME:myuser}
+    password: ${SPRING_DATASOURCE_PASSWORD:secret}
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        format_sql: true
+  flyway:
+    enabled: true
+    # Por defecto, busca en classpath:db/migration
+    # Si quieres múltiples carpetas, descomenta:
+    # locations: classpath:db/migration
+    baseline-on-migrate: true
+
+  rabbitmq:
+    host: ${SPRING_RABBITMQ_HOST:localhost}
+    port: 5672
+    username: guest
+    password: guest
+
+app:
+  rabbit:
+    exchange: banking.clients
+    routing-created: client.created
+    routing-updated: client.updated
+
+---
+spring:
+  config:
+    activate:
+      on-profile: docker
+  datasource:
+    url: jdbc:postgresql://postgres-identity:5433/identityservicedb
+    username: myuser
+    password: secret
+  rabbitmq:
+    host: rabbitmq
